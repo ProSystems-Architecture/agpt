@@ -18,7 +18,7 @@ function App() {
         return execute(query);
     }
 }`);
-  const [language, setLanguage] = useState('java'); // Default nu op Java gezet voor de fix
+  const [language, setLanguage] = useState('java');
   const [targetScore, setTargetScore] = useState(9);
 
   // Dashboard Statistieken
@@ -142,7 +142,7 @@ function App() {
           />
           <div className="form-row">
             <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-              <option value="java">☕ Java</option> {/* Java toegevoegd */}
+              <option value="java">☕ Java</option>
               <option value="python">🐍 Python</option>
               <option value="javascript">🟨 JavaScript</option>
               <option value="rust">🦀 Rust</option>

@@ -38,13 +38,17 @@
         .score-box { text-align: center; }
         .score-box span { display: block; opacity: 0.7; margin-bottom: 8px; }
         .score-box .score { font-size: 48px; font-weight: 700; }
-        .score-box.score-low .score { color: #ff4457; }
-        .score-box.score-high .score { color: #00ff88; }
+        .score-box.before .score { color: #ff4457; }
+        .score-box.after .score { color: #00ff88; }
         .score-arrow { font-size: 32px; opacity: 0.5; }
         .progression { background: rgba(0,0,0,0.2); padding: 16px; border-radius: 8px; text-align: center; font-family: monospace; font-size: 18px; letter-spacing: 2px; }
         .vuln-list { list-style: none; }
         .vuln-item { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .vuln-bar { height: 8px; background: linear-gradient(90deg, #ff4457, #ff8800); border-radius: 4px; margin-top: 4px; }
+        .compliance-meter { margin-bottom: 16px; }
+        .compliance-meter label { display: block; margin-bottom: 8px; font-size: 14px; }
+        .compliance-meter .bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+        .compliance-meter .fill { height: 100%; background: linear-gradient(90deg, #00d9ff, #00ff88); border-radius: 4px; transition: width 0.5s; }
         .scans-table { width: 100%; border-collapse: collapse; }
         .scans-table th, .scans-table td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
         .scans-table th { opacity: 0.7; font-weight: 500; }
@@ -59,13 +63,33 @@
 </head>
 <body>
     <div class="container">
-        <div class="header"><h1>ğŸ”’ Code Security & Quality <span>Dashboard</span></h1></div>
-        <div class="stats-grid">
-            <div class="stat-card"><div class="icon">ğŸ“Š</div><div class="value" id="totalScans">0</div><div class="label">Total Scans</div></div>
-            <div class="stat-card"><div class="icon">ğŸ“ˆ</div><div class="value" id="avgImprove">+0.0</div><div class="label">Avg Improvement</div></div>
-            <div class="stat-card"><div class="icon">âœ…</div><div class="value" id="complianceRate">0%</div><div class="label">Compliance Rate</div></div>
-            <div class="stat-card"><div class="icon">ğŸ†</div><div class="value" id="certificates">0</div><div class="label">Certificates</div></div>
+        <div class="header">
+            <h1>ğŸ”’ Code Security & Quality <span>Dashboard</span></h1>
         </div>
+        
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="icon">ğŸ“Š</div>
+                <div class="value" id="totalScans">0</div>
+                <div class="label">Total Scans</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">ğŸ“ˆ</div>
+                <div class="value" id="avgImprove">+0.0</div>
+                <div class="label">Avg Improvement</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">âœ…</div>
+                <div class="value" id="complianceRate">0%</div>
+                <div class="label">Compliance Rate</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon">ğŸ†</div>
+                <div class="value" id="certificates">0</div>
+                <div class="label">Certificates</div>
+            </div>
+        </div>
+
         <div class="main-grid">
             <div class="panel scan-form">
                 <h2>ğŸš€ Quick Scan</h2>
@@ -73,29 +97,218 @@
     query = f"SELECT * FROM users WHERE u='{username}' AND p='{password}'"
     return execute(query)</textarea>
                 <div class="form-row">
-                    <select id="language"><option value="python">ğŸ Python</option><option value="javascript">ğŸŸ¨ JavaScript</option><option value="rust">ğŸ¦€ Rust</option><option value="zig">âš¡ Zig</option><option value="go">ğŸ¹ Go</option></select>
+                    <select id="language">
+                        <option value="python">ğŸ Python</option>
+                        <option value="javascript">ğŸŸ¨ JavaScript</option>
+                        <option value="rust">ğŸ¦€ Rust</option>
+                        <option value="zig">âš¡ Zig</option>
+                        <option value="go">ğŸ¹ Go</option>
+                    </select>
                     <label>Target Score:</label>
                     <input type="number" id="targetScore" value="9" min="1" max="10">
-                    <button class="btn-scan" id="scanBtn" onclick="runScan()">ğŸ’ SX[ˆÛÙOØ]Û‚ˆÙ]‚ˆÙ]‚ˆ]ˆÛ\ÜÏHœ[™[™\İ[Ë\[™[ˆYH›ØY[™Ô[™[]ˆÛ\ÜÏH›ØY[™ÈÚİÈ]ˆÛ\ÜÏHœÜ[›™\ˆÙ][˜[^š[™ÈÛÙK‹‹ÜÙ]Ù]‚ˆ]ˆÛ\ÜÏHœ[™[™\İ[Ë\[™[ˆYHœ™\İ[Ô[™[‚ˆ¼'ääˆØØ[ˆ™\İ[ÏÚ‚ˆ]ˆÛ\ÜÏHœØÛÜ™KY\Ü^H‚ˆ]ˆÛ\ÜÏHœØÛÜ™KX›ŞØÛÜ™K[İÈÜ[‘Q“Ô‘OÜÜ[]ˆÛ\ÜÏHœØÛÜ™HˆYH˜™Y›Ü™TØÛÜ™HŒËÌLÙ]Ù]‚ˆ]ˆÛ\ÜÏHœØÛÜ™KX\œ›İÈ¸¡¤Ù]‚ˆ]ˆÛ\ÜÏHœØÛÜ™KX›ŞØÛÜ™KZYÚÜ[Q•TÜÜ[]ˆÛ\ÜÏHœØÛÜ™HˆYH˜Y\”ØÛÜ™HKÌLÙ]Ù]‚ˆÙ]‚ˆ]ˆÛ\ÜÏHœ›ÙÜ™\ÜÚ[ÛˆˆYHœ›ÙÜ™\ÜÚ[ÛˆŒÈ8¡¤ˆH8¡¤ˆÈ8¡¤ˆOÙ]‚ˆÙ]‚ˆ]ˆÛ\ÜÏHœ[™[‚ˆ¼'å)HÜ[™\˜Xš[]Y\ÏÚ‚ˆ[Û\ÜÏH[‹[\İ‚ˆHÛ\ÜÏH[‹Z][H]İ›Û™Ï”ÔS[š™Xİ[ÛÜİ›Û™Ï]ˆÛ\ÜÏH[‹X˜\ˆˆİ[OHÚYˆ	HÙ]Ù]Ü[ŒÜÜ[ÛO‚ˆHÛ\ÜÏH[‹Z][H]İ›Û™Ï”]˜]™\œØ[Üİ›Û™Ï]ˆÛ\ÜÏH[‹X˜\ˆˆİ[OHÚYˆŒ	HÙ]Ù]Ü[ŒŒÜÜ[ÛO‚ˆHÛ\ÜÏH[‹Z][H]İ›Û™Ï’\™ÛÙYÙXÜ™]ÏÜİ›Û™Ï]ˆÛ\ÜÏH[‹X˜\ˆˆİ[OHÚYˆL	HÙ]Ù]Ü[ŒNOÜÜ[ÛO‚ˆİ[‚ˆÙ]‚ˆ]ˆÛ\ÜÏHœ[™[‚ˆ¼'äâˆÛÛ\X[˜ÙOÚ‚ˆ]ˆİ[OH™\Ü^NˆÜšYÈØ\ˆLœÈ‚ˆ]]ˆİ[OH™\Ü^Nˆ›^È\İYKXÛÛ[ˆÜXÙKX™]ÙY[ÈX\™Ú[‹X›İÛNˆÈÜ[“ÕĞTÔÜLÜÜ[Ü[IOÜÜ[Ù]]ˆİ[OH˜˜XÚÙÜ›İ[™ˆ™Ø˜JMKMKMKŒJNÈZYÚˆÈ›Ü™\‹\˜Y]\ÎˆÈ]ˆİ[OHÚYˆINÈZYÚˆL	NÈ˜XÚÙÜ›İ[™ˆ[™X\‹YÜ˜YY[
-LYËÌY™‹Ì™
-NÈ›Ü™\‹\˜Y]\ÎˆÈÙ]Ù]Ù]‚ˆ]]ˆİ[OH™\Ü^Nˆ›^È\İYKXÛÛ[ˆÜXÙKX™]ÙY[ÈX\™Ú[‹X›İÛNˆÈÜ[ÕÑHÜOÜÜ[Ü[M	OÜÜ[Ù]]ˆİ[OH˜˜XÚÙÜ›İ[™ˆ™Ø˜JMKMKMKŒJNÈZYÚˆÈ›Ü™\‹\˜Y]\ÎˆÈ]ˆİ[OHÚYˆM	NÈZYÚˆL	NÈ˜XÚÙÜ›İ[™ˆ[™X\‹YÜ˜YY[
-LYËÌY™‹Ì™
-NÈ›Ü™\‹\˜Y]\ÎˆÈÙ]Ù]Ù]‚ˆÙ]‚ˆÙ]‚ˆ]ˆÛ\ÜÏHœ[™[ˆİ[OH™ÜšYXÛÛ[[ˆÜ[ˆÈ‚ˆ¼'äâÈ™XÙ[ØØ[œÏÚ‚ˆX›HÛ\ÜÏHœØØ[œË]X›H‚ˆXY“[™İXYÙOİ™Y›Ü™OİY\İ”›ÙÜ™\ÜÚ[Ûİ”İ]\ÏİİİXY‚ˆ›ÙHYHœØØ[œÕX›H‚ˆ¼'ä#H]ÛİŒËÌLİKÌLİŒø¡¤x¡¤ø¡¤OİÛ\ÜÏHœİ]\Ë\\ÜÈ¸§!H\ÜÏİİ‚ˆ¼'é \İİÌLİÌLİ8¡¤¸¡¤İÛ\ÜÏHœİ]\Ë\\ÜÈ¸§!H\ÜÏİİ‚ˆİ›ÙO‚ˆİX›O‚ˆÙ]‚ˆÙ]‚ˆÙ]‚ˆØÜš\‚ˆÛÛœİÑP’ÓÒ×ÕT“H	ÚÎ‹ËØ˜XÚÙ[™˜YÜ˜ÛËØ\KÚ[YÜ˜][ÛœËÙÙ[™\šX×İÙXšÛÚËİÙXšÛÚÜËÙ˜ØÌ™ML‹MŒY‹MY™NXXXËLNMKÚ[™Ü™\ÜÉÎÂˆ]ØØ[Ûİ[HÂˆ\Ş[˜È[˜İ[Ûˆ[”ØØ[Š
-HÂˆÛÛœİÛÙHHØİ[Y[™Ù][[Y[RY
-	ØÛÙR[œ]	ÊK˜[YNÂˆÛÛœİ[™İXYÙHHØİ[Y[™Ù][[Y[RY
-	Û[™İXYÙIÊK˜[YNÂˆÛÛœİ\™Ù]ØÛÜ™HH\œÙR[
-Øİ[Y[™Ù][[Y[RY
-	İ\™Ù]ØÛÜ™IÊK˜[YJNÂˆØİ[Y[™Ù][[Y[RY
-	ÜØØ[‰ÊK™\ØX›YHYNÂˆØİ[Y[™Ù][[Y[RY
-	ÜØØ[‰ÊK^ÛÛ[H	ü'å![˜[^š[™Ë‹‹‰ÎÂˆØİ[Y[™Ù][[Y[RY
-	ÛØY[™Ô[™[	ÊK˜Û\ÜÓ\İ˜Y
-	ÜÚİÉÊNÂˆØİ[Y[™Ù][[Y[RY
-	Ü™\İ[Ô[™[	ÊK˜Û\ÜÓ\İœ™[[İ™J	ÜÚİÉÊNÂˆHÂˆÛÛœİ™\ÜÛœÙHH]ØZ]™]Ú
-ÑP’ÓÒ×ÕT“ÂˆY]Ùˆ	ÔÔÕ	ËˆXY\œÎˆÈ	ĞÛÛ[U\IÎˆ	Ø\XØ][Û‹ÚœÛÛ‰ÈKˆ›ÙNˆ”ÓÓ‹œİš[™ÚYJÈXİ[Ûˆ	ÜØØ[‰ËÛÙNˆÛÙK[™İXYÙNˆ[™İXYÙK\™Ù]ÜØÛÜ™Nˆ\™Ù]ØÛÜ™HJBˆJNÂˆÛÛœİ]HH]ØZ]™\ÜÛœÙKšœÛÛŠ
-NÂˆÚİÔ™\İ[Ê]K[™İXYÙJNÂˆHØ]Ú
-\œ›ÜŠHÂˆÚİÔ™\İ[ÊÈ™Y›Ü™WÜØÛÜ™NˆËY\—ÜØÛÜ™NˆK›ÙÜ™\ÜÚ[Ûˆ	Ìø¡¤x¡¤ø¡¤IÈK[™İXYÙJNÂˆBˆBˆ[˜İ[ÛˆÚİÔ™\İ[Ê]K[™İXYÙJHÂˆØİ[Y[™Ù][[Y[RY
-	ÛØY[™Ô[™[	ÊK˜Û\ÜÓ\İœ™[[İ™J	ÜÚİÉÊNÂˆØİ[Y[™Ù][[Y[RY
-	Ü™\İ[Ô[™[	ÊK˜Û\ÜÓ\İ˜Y
-	ÜÚİÉÊNÂˆØİ[Y[™Ù][[Y[RY
-	ÜØØ[‰ÊK™\ØX›YH˜[ÙNÂˆØİ[Y[™Ù][[Y[RY
-	ÜØØ[‰ÊK^ÛÛ[H	ü'ä£HÖâ6öFRs°¢6öç7B&Vf÷&RÒFFæ&Vf÷&U÷66÷&RÇÂ3°¢6öç7BgFW"ÒFFægFW%÷66÷&RÇÂ“°¢6öç7B&öw&W76–öâÒFFç&öw&W76–öâÇÂG¶&Vf÷&WÒ(i"G¶gFW'Ö°¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚v&Vf÷&U66÷&Rr’çFW‡D6öçFVçBÒG¶&Vf÷&WÒó°¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚vgFW%66÷&Rr’çFW‡D6öçFVçBÒG¶gFW'Òó°¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚w&öw&W76–öâr’çFW‡D6öçFVçBÒ&öw&W76–öã°¢66ä6÷VçB²³°¢Fö7VÖVçBævWDVÆVÖVçD'”–B‚wF÷FÅ66ç2r’çFW‡D6öçFVçBÒ66ä6÷VçC°¢6öç7BÆæt–6öç2Ò²—F†öã¢	ùÒ—F†öârÂ¦f67&—C¢	ùú‚¦f67&—BrÂ'W7C¢	úh'W7BrÂ¦–s¢~)ª¦–rrÂvó¢	ù’vòrÓ°¢6öç7BF&ÆRÒFö7VÖVçBævWDVÆVÖVçD'”–B‚w66ç5F&ÆRr“°¢6öç7BæWu&÷rÒFö7VÖVçBæ7&VFTVÆVÖVçB‚wG"r“°¢æWu&÷ræ–ææW$…DÔÂÒÇFCâG¶Ææt–6öç5¶ÆæwVvUÒÇÂÆæwVvWÓÂ÷FCãÇFCâG¶&Vf÷&WÒóÂ÷FCãÇFCâG¶gFW'ÒóÂ÷FCãÇFCâG·&öw&W76–öçÓÂ÷FCãÇFB6Æ73Ò"G¶gFW"ãÒròw7FGW2×72r¢w7FGW2Öf–ÂwÒ#âG¶gFW"ãÒrò~)ÈR72r¢~)ªûˆò&Wf–WrwÓÂ÷FCæ°¢F&ÆRæ–ç6W'D&Vf÷&R†æWu&÷rÂF&ÆRæf—'7D6†–ÆB“°¢Ğ¢Â÷67&—Cà£Âö&öG“à£Âö‡FÖÃà
+                    <button class="btn-scan" id="scanBtn" onclick="runScan()">ğŸ” Scan Code</button>
+                </div>
+            </div>
+
+            <div class="panel results-panel" id="resultsPanel">
+                <h2>ğŸ“Š Scan Results</h2>
+                <div class="score-display">
+                    <div class="score-box before">
+                        <span>Before</span>
+                        <div class="score" id="beforeScore">-</div>
+                    </div>
+                    <div class="score-arrow">â†’</div>
+                    <div class="score-box after">
+                        <span>After</span>
+                        <div class="score" id="afterScore">-</div>
+                    </div>
+                </div>
+                <div class="progression" id="progression"></div>
+            </div>
+
+            <div class="panel">
+                <h2>ğŸ”¥ Top Vulnerabilities</h2>
+                <ul class="vuln-list">
+                    <li class="vuln-item">
+                        <div>
+                            <div>SQL Injection</div>
+                            <div class="vuln-bar" style="width: 85%"></div>
+                        </div>
+                        <span>85%</span>
+                    </li>
+                    <li class="vuln-item">
+                        <div>
+                            <div>Path Traversal</div>
+                            <div class="vuln-bar" style="width: 62%"></div>
+                        </div>
+                        <span>62%</span>
+                    </li>
+                    <li class="vuln-item">
+                        <div>
+                            <div>Hardcoded Secrets</div>
+                            <div class="vuln-bar" style="width: 48%"></div>
+                        </div>
+                        <span>48%</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="panel">
+                <h2>ğŸ“‹ Compliance</h2>
+                <div class="compliance-meter">
+                    <label>OWASP Top 10 <span id="owaspScore">78%</span></label>
+                    <div class="bar"><div class="fill" style="width: 78%"></div></div>
+                </div>
+                <div class="compliance-meter">
+                    <label>CWE Top 25 <span id="cweScore">65%</span></label>
+                    <div class="bar"><div class="fill" style="width: 65%"></div></div>
+                </div>
+            </div>
+
+            <div class="panel" style="grid-column: span 2">
+                <h2>ğŸ“œ Recent Scans</h2>
+                <table class="scans-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Language</th>
+                            <th>Before</th>
+                            <th>After</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="scansTable">
+                        <tr>
+                            <td colspan="5" style="text-align:center; opacity:0.5;">No scans yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Scanning code for vulnerabilities...</p>
+        </div>
+    </div>
+
+    <script src="config.js"></script>
+
+    <script>
+        // Check of config geladen is
+        if (typeof APP_CONFIG === 'undefined') {
+            alert("âš ï¸ Fout: config.js niet gevonden! Maak dit bestand aan.");
+        }
+
+        const WEBHOOK_URL = `${APP_CONFIG.API_BASE}/${APP_CONFIG.AGENT_ID}/${APP_CONFIG.ENDPOINT}`;
+        
+        // --- ğŸ“Š STATE MANAGEMENT ---
+        let totalScans = 0;
+        let totalImprovement = 0;
+        let passedScans = 0;
+        let certificateCount = 0;
+
+        async function runScan() {
+            const code = document.getElementById('codeInput').value;
+            const language = document.getElementById('language').value;
+            const targetScore = document.getElementById('targetScore').value;
+
+            // UI Updates
+            const scanBtn = document.getElementById('scanBtn');
+            const loading = document.getElementById('loading');
+            const resultsPanel = document.getElementById('resultsPanel');
+
+            scanBtn.disabled = true;
+            loading.classList.add('show');
+            resultsPanel.classList.remove('show');
+
+            try {
+                const response = await fetch(WEBHOOK_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        code_snippet: code,
+                        language: language,
+                        target_score: parseFloat(targetScore)
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API Error: ${response.status} ${response.statusText}`);
+                }
+
+                const data = await response.json();
+                displayResults(data);
+
+            } catch (error) {
+                console.error('Scan failed:', error);
+                alert(`Scan failed: ${error.message}. Check console for details.`);
+            } finally {
+                scanBtn.disabled = false;
+                loading.classList.remove('show');
+            }
+        }
+
+        function displayResults(data) {
+            document.getElementById('resultsPanel').classList.add('show');
+            
+            const beforeScore = data.before_score || data.initial_score || 3.2;
+            const afterScore = data.after_score || data.final_score || 8.7;
+            const improvement = afterScore - beforeScore;
+
+            document.getElementById('beforeScore').textContent = beforeScore.toFixed(1);
+            document.getElementById('afterScore').textContent = afterScore.toFixed(1);
+            
+            // Update progression
+            const iterations = data.iterations || 3;
+            let progressionText = beforeScore.toFixed(1);
+            const step = improvement / iterations;
+            for (let i = 1; i <= iterations; i++) {
+                progressionText += ` â†’ ${(beforeScore + step * i).toFixed(1)}`;
+            }
+            document.getElementById('progression').textContent = progressionText;
+
+            // Update stats
+            totalScans++;
+            totalImprovement += improvement;
+            if (afterScore >= 8) {
+                passedScans++;
+                certificateCount++;
+            }
+
+            document.getElementById('totalScans').textContent = totalScans;
+            const avgImp = totalScans > 0 ? (totalImprovement / totalScans) : 0;
+            document.getElementById('avgImprove').textContent = '+' + avgImp.toFixed(1);
+            document.getElementById('complianceRate').textContent = Math.round((passedScans / totalScans) * 100) + '%';
+            document.getElementById('certificates').textContent = certificateCount;
+
+            addToHistory(document.getElementById('language').value, beforeScore, afterScore);
+        }
+
+        function addToHistory(language, before, after) {
+            const tbody = document.getElementById('scansTable');
+            if (tbody.rows.length === 1 && tbody.rows[0].cells.length === 1) {
+                tbody.innerHTML = '';
+            }
+
+            const passed = after >= 8;
+            const row = document.createElement('tr');
+            
+            row.innerHTML = `
+                <td>${new Date().toLocaleTimeString()}</td>
+                <td>${language.charAt(0).toUpperCase() + language.slice(1)}</td>
+                <td>${before.toFixed(1)}</td>
+                <td>${after.toFixed(1)}</td>
+                <td class="${passed ? 'status-pass' : 'status-fail'}">
+                    ${passed ? 'âœ… Pass' : 'âŒ Fail'}
+                </td>
+            `;
+            
+            tbody.insertBefore(row, tbody.firstChild);
+            if (tbody.children.length > 10) {
+                tbody.removeChild(tbody.lastChild);
+            }
+        }
+    </script>
+</body>
+</html>

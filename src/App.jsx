@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 
-// --- CONFIGURATIE (Haalt data veilig uit .env) ---
+// --- CONFIGURATION (Loads data securely from .env) ---
 const API_CONFIG = {
   baseUrl: import.meta.env.VITE_API_URL,
   agentId: import.meta.env.VITE_AGENT_ID,
@@ -18,7 +18,7 @@ function App() {
         return execute(query);
     }
 }`);
-  const [language, setLanguage] = useState('java'); // Default nu op Java gezet voor de fix
+  const [language, setLanguage] = useState('java');
   const [targetScore, setTargetScore] = useState(9);
 
   // Dashboard Statistieken
@@ -32,11 +32,11 @@ function App() {
   const [lastResult, setLastResult] = useState(null);
   const [history, setHistory] = useState([]);
 
-  // --- ACTIES ---
+  // --- ACTIONS ---
   const runScan = async () => {
-    // Check of .env goed is geladen
+    // Check if .env is loaded correctly
     if (!API_CONFIG.baseUrl || !API_CONFIG.agentId) {
-      alert("⚠️ Fout: .env bestand ontbreekt of variabelen zijn niet gevonden!");
+      alert("⚠️ Error: .env file is missing or variables not found!");
       return;
     }
 
@@ -63,7 +63,7 @@ function App() {
 
     } catch (error) {
       console.error(error);
-      alert("Er ging iets mis met de scan. Check de console.");
+      alert("Something went wrong with the scan. Check the console.");
     } finally {
       setLoading(false);
     }
@@ -142,7 +142,7 @@ function App() {
           />
           <div className="form-row">
             <select value={language} onChange={(e) => setLanguage(e.target.value)}>
-              <option value="java">☕ Java</option> {/* Java toegevoegd */}
+              <option value="java">☕ Java</option>
               <option value="python">🐍 Python</option>
               <option value="javascript">🟨 JavaScript</option>
               <option value="rust">🦀 Rust</option>

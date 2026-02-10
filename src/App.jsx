@@ -21,16 +21,25 @@ function App() {
   const [language, setLanguage] = useState('java');
   const [targetScore, setTargetScore] = useState(9);
 
-  // Dashboard Statistieken
+  // Dashboard Statistieken - Start with demo data
   const [stats, setStats] = useState({
-    totalScans: 0,
-    totalImprovement: 0,
-    passedScans: 0,
-    certificates: 0
+    totalScans: 12,
+    totalImprovement: 58.4,
+    passedScans: 9,
+    certificates: 9
   });
 
-  const [lastResult, setLastResult] = useState(null);
-  const [history, setHistory] = useState([]);
+  const [lastResult, setLastResult] = useState({
+    before: 3.2,
+    after: 8.7,
+    progression: '4.1 → 5.9 → 7.8 → 8.7'
+  });
+  const [history, setHistory] = useState([
+    { id: 1, date: new Date(Date.now() - 300000).toLocaleTimeString(), language: 'java', before: '3.2', after: '8.7', passed: true },
+    { id: 2, date: new Date(Date.now() - 600000).toLocaleTimeString(), language: 'python', before: '4.5', after: '9.1', passed: true },
+    { id: 3, date: new Date(Date.now() - 900000).toLocaleTimeString(), language: 'javascript', before: '2.8', after: '7.2', passed: false },
+    { id: 4, date: new Date(Date.now() - 1200000).toLocaleTimeString(), language: 'rust', before: '5.1', after: '9.3', passed: true },
+  ]);
 
   // --- ACTIONS ---
   const runScan = async () => {
@@ -166,25 +175,23 @@ function App() {
           </div>
         </div>
 
-        {lastResult && (
-          <div className="panel results-panel">
-            <h2>📊 Scan Results</h2>
-            <div className="score-display">
-              <div className="score-box">
-                <span>Before</span>
-                <div className="score before">{lastResult.before.toFixed(1)}</div>
-              </div>
-              <div style={{fontSize: '32px', opacity: 0.5}}>→</div>
-              <div className="score-box">
-                <span>After</span>
-                <div className="score after">{lastResult.after.toFixed(1)}</div>
-              </div>
+        <div className="panel results-panel">
+          <h2>📊 Latest Scan Results</h2>
+          <div className="score-display">
+            <div className="score-box">
+              <span>Before</span>
+              <div className="score before">{lastResult.before.toFixed(1)}</div>
             </div>
-            <div style={{textAlign: 'center', fontFamily: 'monospace', letterSpacing: '2px', background: 'rgba(0,0,0,0.2)', padding: '10px', borderRadius: '8px'}}>
-              {lastResult.before.toFixed(1)} → {lastResult.progression}
+            <div style={{fontSize: '32px', opacity: 0.5}}>→</div>
+            <div className="score-box">
+              <span>After</span>
+              <div className="score after">{lastResult.after.toFixed(1)}</div>
             </div>
           </div>
-        )}
+          <div style={{textAlign: 'center', fontFamily: 'monospace', letterSpacing: '2px', background: 'rgba(0,0,0,0.2)', padding: '10px', borderRadius: '8px'}}>
+            {lastResult.before.toFixed(1)} → {lastResult.progression}
+          </div>
+        </div>
 
         <div className="panel">
           <h2>🔥 Top Vulnerabilities</h2>

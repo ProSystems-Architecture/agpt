@@ -35,10 +35,10 @@ function App() {
     progression: '4.1 → 5.9 → 7.8 → 8.7'
   });
   const [history, setHistory] = useState([
-    { id: 1, date: new Date(Date.now() - 300000).toLocaleTimeString(), language: 'java', before: '3.2', after: '8.7', passed: true },
-    { id: 2, date: new Date(Date.now() - 600000).toLocaleTimeString(), language: 'python', before: '4.5', after: '9.1', passed: true },
-    { id: 3, date: new Date(Date.now() - 900000).toLocaleTimeString(), language: 'javascript', before: '2.8', after: '7.2', passed: false },
-    { id: 4, date: new Date(Date.now() - 1200000).toLocaleTimeString(), language: 'rust', before: '5.1', after: '9.3', passed: true },
+    { id: 1, date: new Date(Date.now() - 300000).toLocaleTimeString(), language: 'java', before: 3.2, after: 8.7, passed: true },
+    { id: 2, date: new Date(Date.now() - 600000).toLocaleTimeString(), language: 'python', before: 4.5, after: 9.1, passed: true },
+    { id: 3, date: new Date(Date.now() - 900000).toLocaleTimeString(), language: 'javascript', before: 2.8, after: 7.2, passed: false },
+    { id: 4, date: new Date(Date.now() - 1200000).toLocaleTimeString(), language: 'rust', before: 5.1, after: 9.3, passed: true },
   ]);
 
   // --- ACTIONS ---
@@ -111,8 +111,8 @@ function App() {
       id: Date.now(),
       date: new Date().toLocaleTimeString(),
       language: language,
-      before: before.toFixed(1),
-      after: after.toFixed(1),
+      before: before,
+      after: after,
       passed: isPass
     };
     
@@ -228,8 +228,8 @@ function App() {
                   <tr key={item.id}>
                     <td>{item.date}</td>
                     <td>{item.language}</td>
-                    <td>{item.before}</td>
-                    <td>{item.after}</td>
+                    <td>{typeof item.before === 'number' ? item.before.toFixed(1) : item.before}</td>
+                    <td>{typeof item.after === 'number' ? item.after.toFixed(1) : item.after}</td>
                     <td className={item.passed ? 'status-pass' : 'status-fail'}>
                       {item.passed ? '✅ Pass' : '❌ Fail'}
                     </td>

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import './App.css';
 
-// --- CONFIGURATIE (Haalt data veilig uit .env) ---
+// --- CONFIGURATION (Loads data securely from .env) ---
 const API_CONFIG = {
   baseUrl: import.meta.env.VITE_API_URL,
   agentId: import.meta.env.VITE_AGENT_ID,
@@ -32,11 +32,11 @@ function App() {
   const [lastResult, setLastResult] = useState(null);
   const [history, setHistory] = useState([]);
 
-  // --- ACTIES ---
+  // --- ACTIONS ---
   const runScan = async () => {
-    // Check of .env goed is geladen
+    // Check if .env is loaded correctly
     if (!API_CONFIG.baseUrl || !API_CONFIG.agentId) {
-      alert("⚠️ Fout: .env bestand ontbreekt of variabelen zijn niet gevonden!");
+      alert("⚠️ Error: .env file is missing or variables not found!");
       return;
     }
 
@@ -63,7 +63,7 @@ function App() {
 
     } catch (error) {
       console.error(error);
-      alert("Er ging iets mis met de scan. Check de console.");
+      alert("Something went wrong with the scan. Check the console.");
     } finally {
       setLoading(false);
     }

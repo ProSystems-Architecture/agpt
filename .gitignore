@@ -1,0 +1,30 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependencies (deze map is gigantisch, nooit uploaden!)
+node_modules
+
+# Build output
+dist
+dist-ssr
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs
+*.njsproj
+*.sln
+*.sw?
+
+# Mac specifieke rommel
+.DS_Store
+
+# SECURITY (Dit is de belangrijkste!)
+.env
+.env.local
+.env.*.local

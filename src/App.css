@@ -11,12 +11,27 @@
   --border-light: rgba(255, 255, 255, 0.1);
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  min-height: 100vh;
+}
+
 body {
   background: linear-gradient(135deg, var(--bg-dark) 0%, #16213e 100%);
   color: var(--text-primary);
   font-family: 'Inter', sans-serif;
   min-height: 100vh;
   margin: 0;
+  padding: 0;
+}
+
+#root {
+  min-height: 100vh;
+  background: transparent;
 }
 
 .container { max-width: 1400px; margin: 0 auto; padding: 20px; }

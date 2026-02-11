@@ -131,8 +131,7 @@ function App() {
             <div>
               <strong>API Configuration Required</strong>
               <p className="config-banner-text">
-                This application needs API credentials to scan code. 
-                {' '}See the <a href="https://github.com/SuperfastSimon/agpt#setup" target="_blank" rel="noopener noreferrer">setup instructions</a> for details.
+                This application needs API credentials to scan code. See the <a href="https://github.com/SuperfastSimon/agpt#setup" target="_blank" rel="noopener noreferrer">setup instructions</a> for details.
               </p>
             </div>
           </div>

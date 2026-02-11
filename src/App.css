@@ -49,12 +49,22 @@ body {
   align-items: flex-start; 
   gap: 8px;
 }
+.config-banner-icon {
+  font-size: 24px;
+  margin-right: 12px;
+}
 .config-banner strong { 
   display: block; 
   font-size: 16px; 
   margin-bottom: 4px;
 }
+.config-banner-text {
+  margin: 4px 0 0 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
 .config-banner a {
+  color: var(--accent-blue);
   text-decoration: underline;
 }
 .config-banner a:hover {

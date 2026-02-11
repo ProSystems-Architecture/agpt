@@ -127,12 +127,12 @@ function App() {
       {!IS_CONFIGURED && (
         <div className="config-banner">
           <div className="config-banner-content">
-            <span style={{fontSize: '24px', marginRight: '12px'}}>⚠️</span>
+            <span className="config-banner-icon">⚠️</span>
             <div>
               <strong>API Configuration Required</strong>
-              <p style={{margin: '4px 0 0 0', opacity: 0.9, fontSize: '14px'}}>
+              <p className="config-banner-text">
                 This application needs API credentials to scan code. 
-                {' '}See the <a href="https://github.com/SuperfastSimon/agpt#setup" target="_blank" rel="noopener noreferrer" style={{color: '#00d9ff'}}>setup instructions</a> for details.
+                {' '}See the <a href="https://github.com/SuperfastSimon/agpt#setup" target="_blank" rel="noopener noreferrer">setup instructions</a> for details.
               </p>
             </div>
           </div>

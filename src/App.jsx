@@ -3,10 +3,13 @@ import './App.css';
 
 // --- CONFIGURATION (Loads data securely from .env) ---
 const API_CONFIG = {
-  baseUrl: import.meta.env.VITE_API_URL,
-  agentId: import.meta.env.VITE_AGENT_ID,
+  baseUrl: import.meta.env.VITE_API_URL || '',
+  agentId: import.meta.env.VITE_AGENT_ID || '',
   endpoint: 'execute'
 };
+
+// Check if running in production with missing credentials
+const IS_CONFIGURED = !!(API_CONFIG.baseUrl && API_CONFIG.agentId);
 
 function App() {
   // --- STATE MANAGEMENT ---
@@ -43,9 +46,9 @@ function App() {
 
   // --- ACTIONS ---
   const runScan = async () => {
-    // Check if .env is loaded correctly
-    if (!API_CONFIG.baseUrl || !API_CONFIG.agentId) {
-      alert("⚠️ Error: .env file is missing or variables not found!");
+    // Check if API is configured
+    if (!IS_CONFIGURED) {
+      alert("⚠️ API Not Configured\n\nThis application requires API credentials to function.\n\nFor local development:\n1. Copy .env.example to .env\n2. Add your API credentials\n3. Restart the dev server\n\nFor deployment:\n1. Configure GitHub Secrets (VITE_API_URL, VITE_AGENT_ID)\n2. Redeploy the application");
       return;
     }
 
@@ -121,6 +124,20 @@ function App() {
 
   return (
     <div className="container">
+      {!IS_CONFIGURED && (
+        <div className="config-banner">
+          <div className="config-banner-content">
+            <span style={{fontSize: '24px', marginRight: '12px'}}>⚠️</span>
+            <div>
+              <strong>API Configuration Required</strong>
+              <p style={{margin: '4px 0 0 0', opacity: 0.9, fontSize: '14px'}}>
+                This application needs API credentials to scan code. 
+                {' '}See the <a href="https://github.com/SuperfastSimon/agpt#setup" target="_blank" rel="noopener noreferrer" style={{color: '#00d9ff'}}>setup instructions</a> for details.
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
       <header className="header">
         <h1>🔒 Code Security & Quality <span>Dashboard</span></h1>
       </header>

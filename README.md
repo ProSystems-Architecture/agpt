@@ -79,12 +79,31 @@ The workflow will automatically build and deploy your app to GitHub Pages.
 npm run deploy
 ```
 
-## ⚠️ Security Notes
+## 🔒 Security
+
+This repository implements comprehensive security measures to protect code and credentials.
+
+### Security Features
+
+- **CodeQL Scanning**: Automated code analysis for security vulnerabilities
+- **Dependabot**: Automated dependency updates and security alerts
+- **Secret Scanning**: Detection of accidentally committed secrets (when Advanced Security is enabled)
+- **Security Policy**: Documented vulnerability reporting process ([SECURITY.md](SECURITY.md))
+
+### For Developers
 
 - **Never commit `.env` files** - They contain sensitive API credentials
 - The `.env` file is already in `.gitignore` to prevent accidental commits
 - Use GitHub Secrets for CI/CD deployments
 - Rotate API credentials if they are exposed
+- Review Dependabot PRs regularly
+- Address CodeQL security findings promptly
+
+### Security Settings
+
+For detailed information about repository security configuration, see [SECURITY_SETTINGS.md](SECURITY_SETTINGS.md).
+
+To report security vulnerabilities, please follow the guidelines in [SECURITY.md](SECURITY.md).
 
 ## 🛠️ Tech Stack
 

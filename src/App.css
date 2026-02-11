@@ -36,6 +36,40 @@ body {
 
 .container { max-width: 1400px; margin: 0 auto; padding: 20px; }
 
+/* Configuration Banner */
+.config-banner { 
+  background: linear-gradient(135deg, rgba(255, 68, 87, 0.15), rgba(255, 136, 0, 0.15)); 
+  border: 2px solid rgba(255, 136, 0, 0.5); 
+  border-radius: 12px; 
+  padding: 16px 20px; 
+  margin-bottom: 20px;
+}
+.config-banner-content { 
+  display: flex; 
+  align-items: flex-start; 
+  gap: 8px;
+}
+.config-banner-icon {
+  font-size: 24px;
+}
+.config-banner strong { 
+  display: block; 
+  font-size: 16px; 
+  margin-bottom: 4px;
+}
+.config-banner-text {
+  margin: 4px 0 0 0;
+  opacity: 0.9;
+  font-size: 14px;
+}
+.config-banner a {
+  color: var(--accent-blue);
+  text-decoration: underline;
+}
+.config-banner a:hover {
+  opacity: 0.8;
+}
+
 /* Header */
 .header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; border-bottom: 1px solid var(--border-light); margin-bottom: 30px; }
 .header h1 { font-size: 24px; font-weight: 600; }
